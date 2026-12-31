@@ -1,0 +1,8 @@
+{
+  "name": "townhouse-security-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser tool that plans locks, sensors, cameras, alarms, storage and backup power for a townhouse",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

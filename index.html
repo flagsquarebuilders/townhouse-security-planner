@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Townhouse Security Planner: locks, cameras, alarms and backup power</title>
+<meta name="description" content="Free planner for townhouse home security. Enter your floors, doors and windows to get a room-by-room list of locks, sensors, cameras, smoke and gas alarms, with storage and backup battery sizes.">
+<meta name="theme-color" content="#1c2740">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2740'/%3E%3Cpath d='M7 15l9-8 9 8v10H7z' fill='%23f2b84b'/%3E%3Cpath d='M14 18h4v7h-4z' fill='%231c2740'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Townhouse Security Planner</h1>
+    <p>Describe your home and get a list of what to fit, how many, and where. It covers locks, sensors, cameras, lights, fire and gas alarms, camera storage and backup power for outages.</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <form id="form" autocomplete="off" aria-label="Your home">
+    <fieldset>
+      <legend>Your home</legend>
+      <label for="home">Type
+        <select id="home" name="home">
+          <option value="house">Whole townhouse</option>
+          <option value="ground">Ground floor home only</option>
+          <option value="middle">Middle floor home only</option>
+          <option value="top">Top floor home only</option>
+        </select></label>
+      <label for="floors" data-only="house">Floors <input id="floors" name="floors" type="number" min="1" max="5" inputmode="numeric"></label>
+      <label for="bedrooms">Bedrooms <input id="bedrooms" name="bedrooms" type="number" min="1" max="10" inputmode="numeric"></label>
+      <label for="roof">Roof access
+        <select id="roof" name="roof">
+          <option value="private">Private roof door</option>
+          <option value="shared">Shared with others</option>
+          <option value="none">No roof access</option>
+        </select></label>
+      <label class="check" data-only="house ground"><input id="frontSpace" name="frontSpace" type="checkbox"> Private porch or front yard</label>
+      <label class="check" data-only="house ground"><input id="rearSpace" name="rearSpace" type="checkbox"> Private rear yard or passage</label>
+      <label class="check"><input id="rented" name="rented" type="checkbox"> Rented, so avoid drilling and wiring</label>
+    </fieldset>
+    <fieldset>
+      <legend>Ways in</legend>
+      <label for="externalDoors">Outside doors, main door included, roof door excluded <input id="externalDoors" name="externalDoors" type="number" min="1" max="10" inputmode="numeric"></label>
+      <label for="glassDoors">Glass or sliding doors <input id="glassDoors" name="glassDoors" type="number" min="0" max="10" inputmode="numeric"></label>
+      <label for="reachableWindows">Windows someone could reach from the ground, a roof or a ledge <input id="reachableWindows" name="reachableWindows" type="number" min="0" max="40" inputmode="numeric"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Living there</legend>
+      <label for="fuel">Gas
+        <select id="fuel" name="fuel">
+          <option value="piped">Piped natural gas</option>
+          <option value="lpg">LPG cylinder</option>
+          <option value="none">No gas</option>
+        </select></label>
+      <label for="keyHolders">People who need a key or code <input id="keyHolders" name="keyHolders" type="number" min="1" max="20" inputmode="numeric"></label>
+      <label for="outageHours">Hours of power cut to cover <input id="outageHours" name="outageHours" type="number" min="0" max="24" inputmode="numeric"></label>
+      <label for="retentionDays">Days of recording to keep <input id="retentionDays" name="retentionDays" type="number" min="1" max="90" inputmode="numeric"></label>
+      <label for="mbps">Camera quality
+        <select id="mbps" name="mbps">
+          <option value="2">1080p, about 2 Mbps</option>
+          <option value="4">2K, about 4 Mbps</option>
+          <option value="8">4K, about 8 Mbps</option>
+        </select></label>
+    </fieldset>
+    <button type="reset" class="quiet">Reset to example home</button>
+    <p class="note">Everything runs in your browser. Your answers are not saved or sent anywhere.</p>
+  </form>
+
+  <section aria-label="Your plan" class="plan">
+    <div class="planhead">
+      <h2>Your plan</h2>
+      <div class="actions">
+        <button type="button" id="copy">Copy as text</button>
+        <button type="button" id="print">Print or save PDF</button>
+      </div>
+    </div>
+    <p id="summary" aria-live="polite"></p>
+    <figure>
+      <div id="drawing"></div>
+      <figcaption>Side view, not to scale. Letters match the list below.</figcaption>
+    </figure>
+    <div id="groups"></div>
+
+    <div class="cards">
+      <section><h3>Camera storage</h3><p id="storage"></p></section>
+      <section><h3>Backup power</h3><p id="backup"></p></section>
+      <section><h3>Budget</h3><p id="budget"></p></section>
+    </div>
+
+    <h2>First week in a new home</h2>
+    <ul class="steps">
+      <li>Change the lock cylinder on every outside door. You cannot know who still has a key.</li>
+      <li>Change the default password on the camera recorder, router and doorbell, and turn on two-step sign-in where offered.</li>
+      <li>Press the test button on every smoke, gas and carbon monoxide alarm. Repeat it monthly.</li>
+      <li>Walk the way out from each bedroom at night with the lights off, and check that any window grille opens from inside.</li>
+      <li>Save the emergency numbers and the gate or guard room number in every phone in the house.</li>
+      <li>Meet the neighbours on both sides. In a row of townhouses they will notice a problem before a camera does.</li>
+    </ul>
+
+    <h2>How the numbers are worked out</h2>
+    <p>Smoke alarm numbers follow the common fire service advice: one in every bedroom, one outside the sleeping area, and one on every level. Door, window and sensor numbers are counted from your answers. Storage assumes cameras record all day. Backup power covers the cameras, recorder and internet router, not lights or appliances.</p>
+    <p>This is a planning aid, not a professional survey. Local building and fire rules come first, and gas or mains wiring work needs a qualified person.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made by <a href="https://flagsquarebuilders.com/">Flag Square Builders</a>, a Lahore builder of <a href="https://flagsquarebuilders.com/townhouses-for-sale-in-lahore/">townhouses</a> and commercial projects. Free to use and change under the MIT licence.</p>
+  </div>
+</footer>
+<noscript><p class="wrap">The planner needs JavaScript turned on.</p></noscript>
+<script src="js/planner.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
