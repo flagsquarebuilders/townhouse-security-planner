@@ -58,6 +58,6 @@ Bug reports and corrections to the rules are welcome. Please add or update a tes
 
 ## About
 
-Made and maintained by [Flag Square Builders](https://flagsquarebuilders.com/), a builder of townhouses and commercial projects in Lahore, Pakistan.
+Made and maintained by [Flag Square Builders](https://flagsquarebuilders.com/), a builder in Lahore, Pakistan, that offers [townhouses for sale in Lahore on installments](https://flagsquarebuilders.com/townhouses-for-sale-in-lahore/). [Pine Residencia](https://flagsquarebuilders.com/projects/pine-residencia/), a community of 2BHK townhouses in Union Town, Lahore, is a project of Flag Square Builders.
 
 Released under the [MIT licence](LICENSE).
