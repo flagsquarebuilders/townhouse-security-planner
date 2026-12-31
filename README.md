@@ -2,6 +2,8 @@
 
 A small browser tool that turns a description of a townhouse into a security plan: which locks, sensors, cameras, lights and alarms to fit, how many, and where.
 
+**[Open the planner](https://flagsquarebuilders.github.io/townhouse-security-planner/)**
+
 ![The planner showing a two-floor home](docs/screenshot.png)
 
 Townhouses have their own pattern of weak points. They are narrow, share side walls, often have a roof door that people forget, and are sometimes split into one home per floor. General home security checklists miss most of that.
